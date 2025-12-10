@@ -53,10 +53,10 @@ export default function CitoyensList() {
     setOpenModal(true);
   };
 
-  const openCreate = () => {
+/*   const openCreate = () => {
     setSelected(null);
     setOpenModal(true);
-  };
+  }; */
 
   const save = async (form) => {
     try {
@@ -76,9 +76,9 @@ export default function CitoyensList() {
 
   return (
     <>
-      <Button variant="contained" sx={{ mb: 2 }} onClick={openCreate}>
+{/*       <Button variant="contained" sx={{ mb: 2 }} onClick={openCreate}>
         + Ajouter citoyen
-      </Button>
+      </Button> */}
 
       <Table>
         <TableHead>

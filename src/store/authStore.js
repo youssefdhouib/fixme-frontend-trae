@@ -22,8 +22,20 @@ const useAuthStore = create((set) => ({
   },
 
   logout: () => {
-    localStorage.clear();
-    set({ token: null, role: null, email: null, id: null });
+   
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    localStorage.removeItem("email");
+    localStorage.removeItem("id");
+
+    // reset de Zustand
+    set({
+      token: null,
+      role: null,
+      email: null,
+      id: null,
+    });
+      console.log("User logged out successfully!");
   }
 }));
 

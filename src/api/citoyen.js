@@ -24,3 +24,11 @@ export const deleteCitoyenApi = (id) =>
 //
 export const mesNotificationsApi = (citoyenId) =>
   axiosInstance.get(`/api/notifications/citoyen/${citoyenId}`);
+// Marquer une notification comme lue
+export const marquerNotificationLueApi = (notifId) =>
+  axiosInstance.patch(`/api/notifications/${notifId}/lu`);
+
+// Marquer TOUTES les notifications d’un citoyen comme lues
+export const marquerToutLuApi = (citoyenId) =>
+  axiosInstance.patch(`/api/notifications/citoyen/${citoyenId}/lu`);
+

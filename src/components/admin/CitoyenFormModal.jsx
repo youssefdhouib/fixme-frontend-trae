@@ -54,7 +54,7 @@ useEffect(() => {
       <DialogContent>
         <TextField name="nom"       label="Nom"       fullWidth margin="normal" value={form.nom}       onChange={handleChange}/>
         <TextField name="prenom"    label="Prénom"    fullWidth margin="normal" value={form.prenom}    onChange={handleChange}/>
-        <TextField name="email"     label="Email"     fullWidth margin="normal" value={form.email}     onChange={handleChange}/>
+        <TextField name="email"     label="Email"     fullWidth margin="normal" value={form.email}     onChange={handleChange}  disabled/>
         <TextField name="adresse"   label="Adresse"   fullWidth margin="normal" value={form.adresse}   onChange={handleChange}/>
         <TextField name="telephone" label="Téléphone" fullWidth margin="normal" value={form.telephone} onChange={handleChange}/>
       </DialogContent>

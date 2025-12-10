@@ -95,11 +95,17 @@ export default function UserRoleTable() {
                 onClick={() => handleDelete(u.email)}
                 disabled={deleting === u.email}
               >
-                {deleting === u.email ? (
-                  <CircularProgress size={22} />
-                ) : (
-                  <DeleteIcon />
+                {u.role !== "ADMIN" && u.role !== "AGENT_MUNICIPAL" && (
+                  deleting === u.email ? (
+                    <CircularProgress size={22} />
+                  ) : (
+                    <DeleteIcon
+                      onClick={() => handleDelete(u.email)}
+                      style={{ cursor: "pointer", color: "red" }}
+                    />
+                  )
                 )}
+
               </IconButton>
             </TableCell>
           </TableRow>
