@@ -1,15 +1,19 @@
+import { Outlet } from "react-router-dom";
 import DashboardLayout from "../../../components/layout/DashboardLayout";
-import { Typography } from "@mui/material";
 
 export default function TechnicienDashboard() {
-  const menuItems = [{ label: "Dashboard Technicien", path: "/dashboard-technicien" }];
+  const menuItems = [
+    { label: "Dashboard", path: "/dashboard-technicien" },
+    { label: "Interventions", path: "/dashboard-technicien/interventions" },
+    { label: "Soumettre une Réclamation", path: "/dashboard-technicien/soumettre-reclamation" },
+    { label: "Mes Réclamations", path: "/dashboard-technicien/mes-reclamations" },
+    { label: "Notifications", path: "/dashboard-technicien/notifications" },
+    { label: "Mon Profil", path: "/dashboard-technicien/mon-profil" },
+  ];
 
   return (
     <DashboardLayout title="Espace Technicien" menuItems={menuItems}>
-      <Typography variant="h5">Espace Technicien</Typography>
-      <Typography variant="body2" color="text.secondary">
-        Ici, vos collègues pourront ajouter : interventions, planning, disponibilité, etc.
-      </Typography>
+      <Outlet />
     </DashboardLayout>
   );
 }

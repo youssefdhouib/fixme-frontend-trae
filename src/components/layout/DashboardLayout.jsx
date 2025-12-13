@@ -25,8 +25,11 @@ import NotificationsIcon from "@mui/icons-material/Notifications"
 import PersonIcon from "@mui/icons-material/Person"
 import LogoutIcon from "@mui/icons-material/Logout"
 import MenuIcon from "@mui/icons-material/Menu"
+import BuildIcon from "@mui/icons-material/Build"
+import ReportProblemIcon from "@mui/icons-material/ReportProblem"
 import { useState , useEffect } from "react"
 import { getCitoyenByIdApi } from "../../api/citoyen"
+import { getTechnicienByIdApi } from "../../api/techniciens"
 
 const drawerWidth = 280
 const iconMap = {
@@ -37,16 +40,20 @@ const iconMap = {
   "Soumettre une Demande": <AddCircleIcon />,
   "Soumettre Demande": <AddCircleIcon />,
   "Soumettre demande": <AddCircleIcon />,
+  Interventions: <BuildIcon />,
+  "Soumettre une Réclamation": <ReportProblemIcon />,
+  "Mes Réclamations": <ReportProblemIcon />,
   Notifications: <NotificationsIcon />,
+  "Mon Profil": <PersonIcon />,
   "Mes Notifications": <NotificationsIcon />,
   "Mes notifications": <NotificationsIcon />,
   "Mon profil": <PersonIcon />,
-  "Mon Profil": <PersonIcon />,
+  "Mon Profil Technicien": <PersonIcon />,
 }
 
 export default function DashboardLayout({ title, menuItems, children }) {
   const navigate = useNavigate()
-  const { logout, email } = useAuthStore()
+  const { logout, email, id, role } = useAuthStore()
   const [anchorEl, setAnchorEl] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -66,7 +73,20 @@ export default function DashboardLayout({ title, menuItems, children }) {
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen)
   }
- const { id } = useAuthStore();
+
+  const handleProfileClick = () => {
+    handleProfileMenuClose()
+    // Navigate to profile based on role
+    if (role === "CITOYEN") {
+      navigate("/dashboard-citoyen/mon-profil")
+    } else if (role === "TECHNICIEN") {
+      navigate("/dashboard-technicien/mon-profil")
+    } else if (role === "ADMIN") {
+      navigate("/dashboard-admin/mon-profil")
+    } else if (role === "AGENT_MUNICIPAL") {
+      navigate("/dashboard-agent/mon-profil")
+    }
+  }
 
 const [profile, setProfile] = useState({
   nom: "",
@@ -75,12 +95,22 @@ const [profile, setProfile] = useState({
 
 useEffect(() => {
   const loadProfile = async () => {
+    if (!id || !role) return;
+    
     try {
-      const res = await getCitoyenByIdApi(id);
+      let res;
+      if (role === "CITOYEN") {
+        res = await getCitoyenByIdApi(id);
+      } else if (role === "TECHNICIEN") {
+        res = await getTechnicienByIdApi(id);
+      } else {
+        // For admin and agent, we might not have APIs yet, so skip
+        return;
+      }
 
       setProfile({
-        nom: res.data.nom,
-        prenom: res.data.prenom,
+        nom: res.data.nom || "",
+        prenom: res.data.prenom || "",
       });
 
       console.log("Profil chargé :", res.data.nom, res.data.prenom);
@@ -89,8 +119,8 @@ useEffect(() => {
     }
   };
 
-  if (id) loadProfile();
-}, [id]);
+  loadProfile();
+}, [id, role]);
 
   // Drawer content component
   const drawerContent = (
@@ -269,10 +299,7 @@ useEffect(() => {
               transformOrigin={{ vertical: "top", horizontal: "right" }}
             >
               <MenuItem
-                onClick={() => {
-                  navigate("/dashboard-citoyen/mon-profil")
-                  handleProfileMenuClose()
-                }}
+                onClick={handleProfileClick}
                 sx={{
                   transition: "all 0.2s",
                   "&:hover": { backgroundColor: "#f5f5f5" },

@@ -14,6 +14,12 @@ import SoumettreDemande from "./pages/dashboards/citoyen/SoumettreDemande";
 import MonProfil from "./pages/dashboards/citoyen/MonProfil";
 import MesNotifications from "./pages/dashboards/citoyen/MesNotifications";
 import TechnicienDashboard from "./pages/dashboards/technicien/TechnicienDashboard";
+import DashboardTechHome from "./pages/dashboards/technicien/DashboardTechHome";
+import InterventionsTechnicien from "./pages/dashboards/technicien/InterventionsTechnicien";
+import SoumettreReclamation from "./pages/dashboards/technicien/SoumettreReclamation";
+import MesReclamations from "./pages/dashboards/technicien/MesReclamations";
+import NotificationsTechnicien from "./pages/dashboards/technicien/NotificationsTechnicien";
+import MonProfilTechnicien from "./pages/dashboards/technicien/MonProfilTechnicien";
 import AgentDashboard from "./pages/dashboards/agent/AgentDashboard";
 import AdminDashboard from "./pages/dashboards/admin/AdminDashboard";
 import AutoRedirect from "./components/common/AutoRedirect";
@@ -45,13 +51,20 @@ export default function App() {
       </Route>
 
       <Route
-        path="/dashboard-technicien"
+        path="/dashboard-technicien/*"
         element={
           <ProtectedRoute roles={[ROLES.TECHNICIEN]}>
             <TechnicienDashboard />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route index element={<DashboardTechHome />} />
+        <Route path="interventions" element={<InterventionsTechnicien />} />
+        <Route path="soumettre-reclamation" element={<SoumettreReclamation />} />
+        <Route path="mes-reclamations" element={<MesReclamations />} />
+        <Route path="notifications" element={<NotificationsTechnicien />} />
+        <Route path="mon-profil" element={<MonProfilTechnicien />} />
+      </Route>
 
       <Route
         path="/dashboard-agent"
